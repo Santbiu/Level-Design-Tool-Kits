@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UI 参考预览面板</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#101833;
+      --card:#151f3f;
+      --line:#2a3766;
+      --text:#e9eeff;
+      --muted:#a9b4da;
+      --accent:#6ea8ff;
+      --ok:#38d39f;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,"Segoe UI",PingFang SC,"Microsoft YaHei",sans-serif;
+      background:radial-gradient(1200px 600px at 15% -10%, #1e2b57 0%, transparent 60%), var(--bg);
+      color:var(--text);
+    }
+    .wrap{max-width:1300px;margin:0 auto;padding:22px 18px 36px}
+    .header{
+      background:linear-gradient(135deg,#1a2650,#121a37 60%);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:16px;
+      margin-bottom:16px;
+    }
+    .title{font-size:24px;font-weight:800;letter-spacing:.2px;margin:0 0 6px}
+    .sub{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+    .tip{margin-top:8px;color:#c7d4ff;font-size:13px}
+    .group{
+      margin-top:16px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+    }
+    .group h2{font-size:17px;margin:4px 0 4px}
+    .group p{margin:0 0 10px;color:var(--muted);font-size:13px}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+      gap:12px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:12px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height:292px;
+    }
+    .shot{
+      height:170px;
+      background:#0b1129;
+      border-bottom:1px solid var(--line);
+      position:relative;
+    }
+    .shot img{
+      width:100%;height:100%;object-fit:cover;display:block;
+    }
+    .badge{
+      position:absolute;left:8px;top:8px;
+      background:rgba(5,9,25,.75);
+      border:1px solid #35508f;
+      color:#d7e5ff;
+      font-size:11px;
+      padding:3px 8px;
+      border-radius:999px;
+      backdrop-filter: blur(4px);
+    }
+    .body{padding:10px 10px 11px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .name{font-size:15px;font-weight:700;line-height:1.3}
+    .desc{font-size:12px;color:var(--muted);line-height:1.45;flex:1}
+    .actions{display:flex;gap:8px;align-items:center}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      border:1px solid #4264af;
+      color:#eaf1ff;
+      text-decoration:none;
+      background:linear-gradient(180deg,#2c478c,#213565);
+      border-radius:8px;
+      font-size:12px;
+      padding:6px 10px;
+      font-weight:600;
+    }
+    .mini{font-size:11px;color:#89a1db}
+    .ok{color:var(--ok);font-weight:700}
+    @media (max-width:720px){
+      .title{font-size:20px}
+      .shot{height:156px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="header">
+      <h1 class="title">UI 方向预览（可直接对比）</h1>
+      <p class="sub">我把你关心的“画布编辑器 + 工具面板”拆成 3 个方向。每张卡片都提供了实时网页缩略图和原站入口，便于快速筛选风格。</p>
+      <p class="tip">如果个别截图加载失败（站点反爬或重定向），直接点「打开原站」即可查看完整效果。</p>
+    </section>
+
+    <section class="group">
+      <h2>方向 A：专业编辑器风（结构逻辑优先）</h2>
+      <p>目标：先把信息架构、功能分区、工具优先级做清晰，适合你的“可编辑工作台”场景。</p>
+      <div class="grid">
+        <article class="card">
+          <div class="shot">
+            <span class="badge">参考：布局规范</span>
+            <img loading="lazy" src="https://image.thum.io/get/width/1200/noanimate/https://app.diagrams.net/" alt="diagrams.net 预览" />
+          </div>
+          <div class="body">
+            <div class="name">diagrams.net（draw.io）</div>
+            <div class="desc">成熟编辑器范式：左侧工具、中间画布、右侧属性。适合优化你页面当前“逻辑不统一”的问题。</div>
+            <div class="actions">
+              <a class="btn" href="https://app.diagrams.net/" target="_blank" rel="noopener">打开原站</a>
+              <span class="mini">建议借鉴：功能分区与层级</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot">
+            <span class="badge">参考：现代白板</span>
+            <img loading="lazy" src="https://image.thum.io/get/width/1200/noanimate/https://tldraw.dev/sdk-features/ui-components" alt="tldraw 预览" />
+          </div>
+          <div class="body">
+            <div class="name">tldraw UI Components</div>
+            <div class="desc">轻量但高级：界面克制、交互反馈明确。适合把你的浮窗和按钮做得更“现代 + 不臃肿”。</div>
+            <div class="actions">
+              <a class="btn" href="https://tldraw.dev/sdk-features/ui-components" target="_blank" rel="noopener">打开原站</a>
+              <span class="mini">建议借鉴：留白与控件密度</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot">
+            <span class="badge">参考：复杂画布产品</span>
+            <img loading="lazy" src="https://image.thum.io/get/width/1200/noanimate/https://miro.com/" alt="Miro 预览" />
+          </div>
+          <div class="body">
+            <div class="name">Miro</div>
+            <div class="desc">多面板复杂系统的组织方式。适合你后续功能增长时避免“面板越加越乱”。</div>
+            <div class="actions">
+              <a class="btn" href="https://miro.com/" target="_blank" rel="noopener">打开原站</a>
+              <span class="mini">建议借鉴：状态与面板节奏</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>方向 B：视觉增强风（质感与吸引力优先）</h2>
+      <p>目标：提升“第一眼高级感”，让页面不只是能用，还要更有产品完成度。</p>
+      <div class="grid">
+        <article class="card">
+          <div class="shot">
+            <span class="badge">参考：节点编辑视觉</span>
+            <img loading="lazy" src="https://image.thum.io/get/width/1200/noanimate/https://dribbble.com/search/node-editor" alt="Dribbble node editor 预览" />
+          </div>
+          <div class="body">
+            <div class="name">Dribbble · Node Editor</div>
+            <div class="desc">节点编辑器的高质量视觉灵感集合。可以直接用于你连线层、节点卡片、状态标签的样式升级。</div>
+            <div class="actions">
+              <a class="btn" href="https://dribbble.com/search/node-editor" target="_blank" rel="noopener">打开原站</a>
+              <span class="mini">建议借鉴：质感与图形语言</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot">
+            <span class="badge">参考：深色控制台</span>
+            <img loading="lazy" src="https://image.thum.io/get/width/1200/noanimate/https://dribbble.com/tags/dark-theme-dashboard" alt="Dribbble dark dashboard 预览" />
+          </div>
+          <div class="body">
+            <div class="name">Dribbble · Dark Dashboard</div>
+            <div class="desc">深色系统里的层级与对比度处理更成熟。能直接修复你当前“视觉一般、重点不突出”的问题。</div>
+            <div class="actions">
+              <a class="btn" href="https://dribbble.com/tags/dark-theme-dashboard" target="_blank" rel="noopener">打开原站</a>
+              <span class="mini">建议借鉴：对比度与层次</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot">
+            <span class="badge">参考：趋势库</span>
+            <img loading="lazy" src="https://image.thum.io/get/width/1200/noanimate/https://muz.li/inspiration/dashboard-inspiration/" alt="Muzli dashboard 预览" />
+          </div>
+          <div class="body">
+            <div class="name">Muzli · Dashboard Inspiration</div>
+            <div class="desc">最新视觉趋势集合，适合做“风格定稿前”的快速方向判断。</div>
+            <div class="actions">
+              <a class="btn" href="https://muz.li/inspiration/dashboard-inspiration/" target="_blank" rel="noopener">打开原站</a>
+              <span class="mini">建议借鉴：配色与氛围</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>方向 C：游戏地图/关卡工具风（场景贴合优先）</h2>
+      <p>目标：更贴近你的项目定位（关卡拓扑编辑器），兼顾功能密度和游戏感。</p>
+      <div class="grid">
+        <article class="card">
+          <div class="shot">
+            <span class="badge">参考：游戏 UI 数据库</span>
+            <img loading="lazy" src="https://image.thum.io/get/width/1200/noanimate/https://gameuidatabase.com/" alt="Game UI Database 预览" />
+          </div>
+          <div class="body">
+            <div class="name">Game UI Database</div>
+            <div class="desc">大量实战游戏界面样本，适合找“地图、任务、节点、状态”信息呈现方式。</div>
+            <div class="actions">
+              <a class="btn" href="https://gameuidatabase.com/" target="_blank" rel="noopener">打开原站</a>
+              <span class="mini">建议借鉴：游戏信息组织</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot">
+            <span class="badge">参考：游戏界面合集</span>
+            <img loading="lazy" src="https://image.thum.io/get/width/1200/noanimate/https://interfaceingame.com/" alt="Interface In Game 预览" />
+          </div>
+          <div class="body">
+            <div class="name">Interface In Game</div>
+            <div class="desc">横向比较不同游戏的地图与编辑式信息层，利于你确定“偏工具”还是“偏游戏感”。</div>
+            <div class="actions">
+              <a class="btn" href="https://interfaceingame.com/" target="_blank" rel="noopener">打开原站</a>
+              <span class="mini">建议借鉴：HUD 与层级</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="shot">
+            <span class="badge">参考：地图编辑器</span>
+            <img loading="lazy" src="https://image.thum.io/get/width/1200/noanimate/https://www.spritefusion.com/" alt="Sprite Fusion 预览" />
+          </div>
+          <div class="body">
+            <div class="name">Sprite Fusion</div>
+            <div class="desc">轻量地图编辑器代表，适合学习“少按钮但完整流程”的设计方法。</div>
+            <div class="actions">
+              <a class="btn" href="https://www.spritefusion.com/" target="_blank" rel="noopener">打开原站</a>
+              <span class="mini">建议借鉴：工具简化路径</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>你可以这样给我反馈</h2>
+      <p class="sub" style="margin-bottom:8px">直接回复：<span class="ok">“A/B/C + 喜欢哪两张卡 + 不喜欢什么”</span>。我会按你的选择开始改你现有页面。</p>
+      <p class="mini">例如：A 的结构 + C 的游戏感 + B 的深色质感。</p>
+    </section>
+  </div>
+</body>
+</html>
